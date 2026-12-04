@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Semesta Logika</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='300 276 652 617'%3E%3Crect x='300' y='276' width='652' height='617' fill='%230B0907'/%3E%3Cg fill='%23EFE2C9'%3E%3Cpolygon points='340,452 448,538.4 448,772 340,853'/%3E%3Cpolygon points='340,316 609,512 609,662 483,756.5 483,667.25 574,599.2 340,412'/%3E%3Cpolygon points='912,412 678,599.2 769,667.25 769,756.5 643,662 643,512 912,316'/%3E%3Cpolygon points='912,853 804,772 804,538.4 912,452'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, sacred and exact
+   IDEA a temple archive read through an instrument console: codex numerals and sacred geometry at the frame, HUD precision at the centre
+   PICTURE the live diagrams (argument map, logic spectrum, 2D matrix, hexagram) inside notched instrument frames; a Flower-of-Life reticle in the header
+   COLOUR MXM ink ground, cream text, warm-grey hairlines, MXM orange as the one accent (≤10%); lapis, verdigris, warning gold as category inks
+   TYPE Cinzel for inscriptions (title, headings, numerals) + Inter for text and labels; JetBrains Mono only for decorative codes
+   LAYOUT expanded ≥840: figure | panel 360; compact: app bar, title + emblem, four-column tab plate, figure, tour bar, panel */
+:root{color-scheme:dark;--dasar:#0B0907;--muka:#15110D;--muka2:#1F1913;--teks:#EFE2C9;--teks2:#A39486;--garis:#3A3129;--garis-kuat:#A39486;--aksen:#FB6A0A;--aksen-teks:#0B0907;--meta:#93ACF5;--epi:#6CCFB9;--kritik:#FFC23D;--aman:#7BD88F}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--dasar)}
+body{margin:0;background:var(--dasar);color:var(--teks);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font:600 clamp(30px,5.4vw,54px)/1.08 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.04em;margin:0;text-wrap:balance}
+h2{font:600 clamp(21px,2.6vw,25px)/1.2 Cinzel,"Trajan Pro",Georgia,serif;letter-spacing:.03em;margin:0 0 8px;text-wrap:balance}
+h3{font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--teks2);margin:24px 0 8px}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:3px}
+.label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teks2)}
+.kecil{font-size:14px;color:var(--teks2)}
+.kode{font:11px/1 "JetBrains Mono","IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--teks2);white-space:nowrap}
+.rom{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:700;letter-spacing:.06em}
+.takik{--t:12px;clip-path:polygon(var(--t) 0,100% 0,100% calc(100% - var(--t)),calc(100% - var(--t)) 100%,0 100%,0 var(--t))}
+.lampu{display:inline-block;flex:none;inline-size:8px;block-size:8px;border-radius:50%;background:var(--aman);box-shadow:0 0 8px var(--aman)}
+[data-ornamen=mati] :is(.orn,.kode,.chevron,.barcode){display:none!important}
+[data-ornamen=mati] .takik{clip-path:none}
+[data-ornamen=mati] .kisi{background-image:none!important}
+</style>
+</head>
+<body>
+
+<style>
+.appbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(4vw,16px);border-block-end:1px solid var(--garis)}
+.lockup{display:block;flex:none;block-size:26px;inline-size:auto}
+.pemisah{inline-size:1px;block-size:20px;background:var(--garis)}
+.dorong{margin-inline-start:auto}
+.status{display:inline-flex;align-items:center;gap:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding:32px max(4vw,16px) 24px;max-width:1360px;margin:0 auto}
+.hero .label{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.hero .label .rom{color:var(--aksen);font-size:13px}
+.sub{margin:12px 0 0;color:var(--teks2);max-width:62ch}
+.sub i{color:var(--teks)}
+.emblem{inline-size:clamp(92px,22vw,248px);block-size:auto;align-self:start}
+.emblem .g{fill:none;stroke:var(--garis-kuat);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.55}
+.emblem .g2{fill:none;stroke:var(--teks);stroke-width:1;vector-effect:non-scaling-stroke;opacity:.8}
+.emblem .putus{stroke-dasharray:2 5}
+.emblem .tick{fill:var(--aksen)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--teks2)}
+.legenda li{display:flex;align-items:center;gap:8px}
+.sw{inline-size:14px;block-size:14px;border:2px solid var(--teks2);clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)}
+.sw.meta{border-color:var(--meta)}
+.sw.epi{border-color:var(--epi)}
+.sw.kritik{border:2px dashed var(--kritik)}
+@media(max-width:599px){.model{display:none}.hero{padding-block:20px 16px}.sub{font-size:15px}}
+</style>
+<header>
+  <div class="appbar">
+    <svg class="lockup" role="img" aria-label="MXM" viewBox="0 0 108 26">
+      <svg x="0" y="0" width="27.6" height="26" viewBox="330 306 592 557"><g fill="#EFE2C9" stroke="#EFE2C9" stroke-width="2"><polygon points="340,452 448,538.4 448,772 340,853"/><polygon points="340,316 609,512 609,662 483,756.5 483,667.25 574,599.2 340,412"/><polygon points="912,412 678,599.2 769,667.25 769,756.5 643,662 643,512 912,316"/><polygon points="912,853 804,772 804,538.4 912,452"/></g></svg>
+      <svg x="34.4" y="6.25" width="73.6" height="13.5" viewBox="346 877 560 103"><g fill="#EFE2C9" stroke="#EFE2C9" stroke-width="2"><polygon points="356,887 380,887 436,940 492,887 516,887 516,970 494,970 494,910 436,966 378,910 378,970 356,970"/><polygon points="558.5,887 592.5,887 626,914 659.5,887 693.5,887 642.5,927.5 695.5,970 659.5,970 626,940 592.5,970 556.5,970 609.5,927.5"/><polygon points="735,887 759,887 815,940 871,887 895,887 895,970 873,970 873,910 815,966 757,910 757,970 735,970"/></g></svg>
+    </svg>
+    <span class="pemisah model" aria-hidden="true"></span>
+    <span class="label model">Codex Logica</span>
+    <span class="status dorong"><span class="lampu" aria-hidden="true"></span><span class="label">786 formula terverifikasi</span></span>
+  </div>
+  <div class="hero">
+    <div>
+      <p class="label"><span class="rom">VIII · IX</span><span>Bab · hlm. 353–447</span></p>
+      <h1>Peta Semesta Logika</h1>
+      <p class="sub">Mengikuti argumen <i>Struktur Metafisis dan Epistemologis Semesta Logika Terpadu</i>, lalu <i>Spektra Logika Tertata dan Mathesis Universalis</i>.</p>
+      <ul class="legenda" aria-label="Kunci warna">
+        <li><span class="sw meta"></span>Metafisika</li>
+        <li><span class="sw epi"></span>Epistemologi</li>
+        <li><span class="sw"></span>Masalah dan sintesis</li>
+        <li><span class="sw kritik"></span>Catatan kritis, bukan isi buku</li>
+      </ul>
+    </div>
+    <svg class="emblem orn" viewBox="-110 -110 220 220" aria-hidden="true">
+      <g class="g">
+        <circle r="20"/><circle cx="20" r="20"/><circle cx="-20" r="20"/>
+        <circle cx="10" cy="17.32" r="20"/><circle cx="-10" cy="17.32" r="20"/><circle cx="10" cy="-17.32" r="20"/><circle cx="-10" cy="-17.32" r="20"/>
+        <circle cx="40" r="20"/><circle cx="-40" r="20"/><circle cx="20" cy="34.64" r="20"/><circle cx="-20" cy="34.64" r="20"/><circle cx="20" cy="-34.64" r="20"/><circle cx="-20" cy="-34.64" r="20"/>
+        <circle cx="30" cy="17.32" r="20"/><circle cx="-30" cy="17.32" r="20"/><circle cx="30" cy="-17.32" r="20"/><circle cx="-30" cy="-17.32" r="20"/><circle cy="34.64" r="20"/><circle cy="-34.64" r="20"/>
+      </g>
+      <g class="g2">
+        <circle r="60"/>
+        <polygon points="0,-78 67.55,39 -67.55,39"/>
+        <polygon points="0,78 67.55,-39 -67.55,-39"/>
+        <circle r="78"/>
+      </g>
+      <circle class="g putus" r="90"/>
+      <g class="tick"><rect x="-1.5" y="-106" width="3" height="12"/><rect x="-1.5" y="94" width="3" height="12"/><rect x="-106" y="-1.5" width="12" height="3"/><rect x="94" y="-1.5" width="12" height="3"/></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:100;display:flex;gap:8px;padding:8px max(4vw,16px);background:var(--dasar);border-block:1px solid var(--garis)}
+.tab{--t:8px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;min-block-size:44px;padding:0 16px;border:0;cursor:pointer;background:var(--garis);font-size:15px;font-weight:500}
+.tab::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--muka);clip-path:polygon(calc(var(--t) - .41px) 0,100% 0,100% calc(100% - var(--t) + .41px),calc(100% - var(--t) + .41px) 100%,0 100%,0 calc(var(--t) - .41px))}
+.tab .rom{color:var(--aksen);font-size:15px}
+.tab:hover::before{background:var(--muka2)}
+.tab[aria-selected=true]{background:var(--aksen);color:var(--aksen-teks)}
+.tab[aria-selected=true]::before{background:var(--aksen)}
+.tab[aria-selected=true] .rom{color:var(--aksen-teks)}
+.tab:focus-visible{outline:none;background:var(--teks)}
+@media(max-width:839px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tab{flex-direction:column;justify-content:center;gap:0;padding:6px 4px;min-block-size:52px;line-height:1.2;text-align:center}}
+@media(max-width:599px){.tabs{padding-inline:16px}.tab{font-size:13px}.tab .pj{display:none}}
+</style>
+<nav class="tabs" role="tablist" aria-label="Tampilan">
+  <button type="button" class="tab takik" role="tab" data-tab="peta" aria-selected="true"><span class="rom">I</span><span>Peta<span class="pj"> argumen</span></span></button>
+  <button type="button" class="tab takik" role="tab" data-tab="spektrum" aria-selected="false"><span class="rom">II</span><span>Spektrum<span class="pj"> logika</span></span></button>
+  <button type="button" class="tab takik" role="tab" data-tab="dwimatra" aria-selected="false"><span class="rom">III</span><span><span class="pj">Matriks </span>Dwimatra</span></button>
+  <button type="button" class="tab takik" role="tab" data-tab="mathesis" aria-selected="false"><span class="rom">IV</span><span>Mathesis<span class="pj"> universalis</span></span></button>
+</nav>
+
+<main class="kisi">
+<style>
+.kisi{background-image:linear-gradient(color-mix(in srgb,var(--garis) 38%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--garis) 38%,transparent) 1px,transparent 1px);background-size:32px 32px}
+.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:20px 32px;padding:24px max(4vw,16px) 40px;max-width:1360px;margin:0 auto}
+.view[hidden]{display:none}
+.kepala{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block-end:12px;border-block-end:1px solid var(--garis)}
+.kepala .rom{font-size:20px;color:var(--aksen)}
+.kepala .rom::before{content:"[";color:var(--teks2);margin-inline-end:.15em}
+.kepala .rom::after{content:"]";color:var(--teks2);margin-inline-start:.15em}
+.kepala h2{margin:0}
+.chevron{flex:none;inline-size:48px;block-size:10px;background:var(--aksen);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 0h4l5 6-5 6H1l5-6z'/%3E%3C/svg%3E") left center/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 0h4l5 6-5 6H1l5-6z'/%3E%3C/svg%3E") left center/auto 100% repeat-x}
+.bingkai{--t:16px;position:relative;block-size:min(72svh,780px);min-block-size:440px;background:var(--garis-kuat)}
+.fig{position:absolute;inset:1px;background:var(--dasar);clip-path:polygon(calc(var(--t) - .41px) 0,100% 0,100% calc(100% - var(--t) + .41px),calc(100% - var(--t) + .41px) 100%,0 100%,0 calc(var(--t) - .41px))}
+[data-ornamen=mati] .fig{clip-path:none}
+.fig>svg{position:absolute;inset:0;inline-size:100%;block-size:100%;display:block;touch-action:none}
+.panel{--t:14px;position:sticky;top:84px;align-self:start;padding:20px;background:var(--muka);border:1px solid var(--garis)}
+.panel .tag{margin:0 0 8px}
+.panel .tag.j-meta{color:var(--meta)}
+.panel .tag.j-epi{color:var(--epi)}
+.panel .tag.j-kritik{color:var(--kritik)}
+.panel .hlm{margin:0 0 16px}
+.rel{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rel button{--t:8px;inline-size:100%;min-block-size:44px;text-align:start;padding:8px 12px;border:1px solid var(--garis);border-inline-start:3px solid var(--teks2);background:var(--dasar);cursor:pointer;line-height:1.35;font-size:15px}
+.rel button:hover{border-color:var(--teks2)}
+.rel button.j-meta{border-inline-start-color:var(--meta)}
+.rel button.j-epi{border-inline-start-color:var(--epi)}
+.rel button.j-kritik{border-inline-start:3px dashed var(--kritik)}
+.rl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teks2)}
+.galat{grid-column:1/-1;color:var(--kritik)}
+.tur{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-block-start:12px}
+.tombol{--t:8px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-block-size:44px;padding-inline:16px;border:0;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--garis-kuat);white-space:nowrap}
+.tombol::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--muka2);clip-path:polygon(calc(var(--t) - .41px) 0,100% 0,100% calc(100% - var(--t) + .41px),calc(100% - var(--t) + .41px) 100%,0 100%,0 calc(var(--t) - .41px))}
+.tombol:hover:not(:disabled)::before{background:color-mix(in srgb,var(--teks) 8%,var(--muka2))}
+.tombol.utama{background:var(--aksen);color:var(--aksen-teks)}
+.tombol.utama::before{background:var(--aksen)}
+.tombol:focus-visible{outline:none;background:var(--teks)}
+.tombol:focus-visible::before{inset:3px}
+.tombol:disabled{opacity:.4;cursor:default}
+.langkah{text-align:center;white-space:nowrap}
+.langkah::before{content:"Langkah "}
+@media(max-width:399px){.langkah::before{content:none}}
+.opsi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-block-start:12px}
+.cek{display:inline-flex;align-items:center;gap:8px;min-block-size:44px;cursor:pointer;font-size:15px}
+.cek input{inline-size:20px;block-size:20px;accent-color:var(--aksen)}
+.lajur{font:600 22px Cinzel,Georgia,serif;letter-spacing:.12em;fill:var(--teks2)}
+.kisi-svg{stroke:var(--garis);stroke-width:1;opacity:.55}
+.lk{fill:none;stroke:var(--teks2);stroke-width:1.2;opacity:.55;transition:opacity .25s}
+.lk.kritik{stroke:var(--kritik);stroke-dasharray:5 5}
+.lk.aktif{stroke:var(--teks);stroke-width:2.2;opacity:1}
+.lk.kritik.aktif{stroke:var(--kritik)}
+.lk.redup{opacity:.12}
+.mk-biasa{fill:var(--teks2)}
+.mk-aktif{fill:var(--teks)}
+.mk-kritik{fill:var(--kritik)}
+.mk-aksen{fill:var(--aksen)}
+.nd{cursor:pointer;transition:opacity .25s}
+.nd path{fill:var(--muka);stroke:var(--teks2);stroke-width:1.3}
+.nd.j-meta path{stroke:var(--meta)}
+.nd.j-epi path{stroke:var(--epi)}
+.nd.j-sintesis path{fill:var(--muka2);stroke:var(--teks)}
+.nd.j-kritik path{stroke:var(--kritik);stroke-dasharray:6 4}
+.nd .jd{font:500 16px Inter,system-ui,sans-serif;fill:var(--teks)}
+.nd.j-kritik .jd{font-style:italic;fill:var(--kritik)}
+.nd .hlm{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.1em;fill:var(--teks2)}
+.nd.on path{stroke:var(--aksen);stroke-width:2.6;stroke-dasharray:none;filter:drop-shadow(0 0 6px rgba(251,106,10,.55))}
+.nd.redup{opacity:.25}
+.elabel text{font:italic 14px Inter,system-ui,sans-serif;fill:var(--teks);paint-order:stroke;stroke:var(--dasar);stroke-width:5px;stroke-linejoin:round}
+@media(max-width:839px){.view{grid-template-columns:minmax(0,1fr)}.bingkai{block-size:60svh;min-block-size:380px}.panel{position:static}}
+</style>
+<section id="v-peta" class="view" aria-label="Peta argumen">
+  <div class="kepala"><span class="rom">I</span><h2>Peta argumen</h2><span class="chevron orn" aria-hidden="true"></span><span class="label dorong">§ 8.1 – 9.2</span></div>
+  <div>
+    <div class="bingkai takik"><div class="fig" id="peta-fig"></div></div>
+    <div class="tur">
+      <button type="button" class="tombol takik" id="tur-prev">« Kembali</button>
+      <span class="label langkah" id="tur-langkah">Langkah 1</span>
+      <button type="button" class="tombol takik utama" id="tur-next">Lanjut »</button>
+    </div>
+    <div class="opsi">
+      <label class="cek"><input type="checkbox" id="tog-kritik" checked> Catatan kritis</label>
+      <button type="button" class="tombol takik" id="btn-paskan">Seluruh peta</button>
+      <span class="kecil">Seret untuk menggeser, cubit atau gulir untuk memperbesar, tarik simpul untuk menata ulang.</span>
+    </div>
+  </div>
+  <aside class="panel takik" id="peta-panel" aria-live="polite"></aside>
+</section>
+
+<style>
+.hasse{stroke:var(--garis-kuat);stroke-width:2;opacity:.45}
+.hasse.nolg{stroke-dasharray:3 6}
+.ln{cursor:pointer}
+.ln circle.inti{fill:var(--muka);stroke:var(--teks2);stroke-width:1.6}
+.ln circle.cincin{fill:none;stroke:var(--garis-kuat);stroke-width:1;opacity:.5;stroke-dasharray:2 4}
+.ln .nm{font:600 17px Cinzel,Georgia,serif;letter-spacing:.06em;fill:var(--teks)}
+.ln .nv{font:500 15px Inter,system-ui,sans-serif;fill:var(--teks2)}
+.ln .nv .td{fill:var(--teks);font-weight:700}
+.ln.on circle.inti{fill:var(--aksen);stroke:var(--aksen);filter:drop-shadow(0 0 8px rgba(251,106,10,.6))}
+.ln.on .nm{fill:var(--aksen-teks)}
+.ln.on .bidik{stroke:var(--aksen);stroke-width:2.5}
+.ln.jangkau circle.inti{stroke:var(--aksen);stroke-width:2.4}
+.ln.buta circle.inti{stroke:var(--garis)}
+.ln.buta .nm{fill:var(--teks2)}
+.ln.buta .nv{opacity:.6}
+.ln.nol circle.inti{stroke-dasharray:4 4}
+.ln.nol.on circle.inti{fill:var(--muka2);stroke:var(--teks);filter:none}
+.ln.nol.on .nm{fill:var(--teks)}
+.nolk{font:italic 15px Inter,system-ui,sans-serif;fill:var(--teks2)}
+.busur{fill:none;stroke:var(--aksen);stroke-width:2.2}
+.busur.buta{stroke:var(--teks2);stroke-width:1.4;stroke-dasharray:3 6;opacity:.8}
+.silang{stroke:var(--teks2);stroke-width:2.5;stroke-linecap:round}
+.chips{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:4px 12px;border:1px solid var(--garis);font-size:14px;color:var(--teks2)}
+.chips li.td{border-color:var(--aksen);color:var(--teks)}
+.chips b{color:var(--teks)}
+.akses{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0}
+.akses dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teks2);padding-block-start:4px}
+.akses dd{margin:0;font-weight:600}
+.lebar{grid-column:1/-1;padding:20px;background:var(--muka);border:1px solid var(--garis)}
+.lebar h2{margin-block-end:4px}
+.lebar>p.kecil{max-inline-size:62ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;inline-size:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;border-block-end:1px solid var(--garis);text-align:center;vertical-align:top}
+thead th{border-block-end:1px solid var(--garis-kuat)}
+thead th:first-child{text-align:start;vertical-align:bottom;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teks2)}
+th[scope=row]{text-align:start;font-weight:400}
+th button{min-block-size:44px;min-inline-size:44px;padding:0 12px;border:1px solid var(--garis);background:var(--dasar);font-weight:600;cursor:pointer;font-size:14px}
+th button[aria-pressed=true]{background:var(--aksen);border-color:var(--aksen);color:var(--aksen-teks)}
+tr.grup th{text-align:start;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-block-start:16px;color:var(--teks2)}
+td.on,th.on{background:color-mix(in srgb,var(--aksen) 9%,transparent)}
+td.ya{color:var(--aman);font-weight:700}
+td.tdk{color:var(--teks2)}
+.f{display:block;white-space:nowrap;font-weight:500}
+.nmu{display:block;font-size:13px;color:var(--teks2)}
+.contoh{display:block;font-size:13px;font-weight:400;color:var(--teks2)}
+.catatan{margin:16px 0 0;padding-inline-start:20px;max-inline-size:72ch;color:var(--teks2)}
+.catatan li{margin-block-end:8px}
+@media(max-width:599px){table{font-size:14px}th,td{padding:8px 4px}th button{padding:0 8px}.lebar{padding:16px 12px}}
+</style>
+<section id="v-spektrum" class="view" aria-label="Spektrum logika" hidden>
+  <div class="kepala"><span class="rom">II</span><h2>Spektrum logika</h2><span class="chevron orn" aria-hidden="true"></span><span class="label dorong">Diagram 8.4 · hlm. 398–400</span></div>
+  <div>
+    <div class="bingkai takik"><div class="fig" id="sp-fig"></div></div>
+    <p class="kecil" style="margin-block-start:12px;max-inline-size:62ch">Ketuk sebuah logika untuk berdiri di sana. Busur oranye menunjuk dunia yang bisa dipikirkan a priori dari situ; busur putus bertanda silang, yang tak terjangkau. Garis redup: urutan spektrum, dari Klasik yang terkuat ke FDE yang terlemah.</p>
+  </div>
+  <aside class="panel takik" id="sp-panel" aria-live="polite"></aside>
+  <div class="lebar takik">
+    <h2>Uji yang dihitung Python</h2>
+    <p class="kecil">✓ sah; ✗ gagal, dengan contoh tandingan di bawahnya; "dapat" disertai contoh valuasi. Nilai: t benar, f salah, b benar sekaligus salah, n tidak benar dan tidak salah. Ketuk judul kolom untuk berpindah logika.</p>
+    <div class="scroll" id="sp-tabel"></div>
+    <ul class="catatan" id="sp-catatan"></ul>
+  </div>
+</section>
+
+<style>
+.kendali{display:grid;gap:12px;margin-block-end:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{--t:8px;min-block-size:44px;padding:8px 16px;border:1px solid var(--garis);background:var(--muka);cursor:pointer;text-align:start;line-height:1.3;font-size:15px}
+.seg button:hover{border-color:var(--teks2)}
+.seg button[aria-pressed=true]{background:var(--aksen);border-color:var(--aksen);color:var(--aksen-teks);font-weight:600}
+.mx{display:grid;grid-template-columns:auto repeat(var(--n,2),minmax(0,1fr));gap:8px;max-inline-size:440px}
+.mx .sudut{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teks2);line-height:1.35;align-self:end}
+.mx .kk{text-align:center;align-self:end;font:700 15px Cinzel,Georgia,serif;color:var(--teks2)}
+.mx .kb{--t:6px;min-inline-size:44px;min-block-size:44px;border:1px solid var(--garis);background:var(--muka);font:700 15px Cinzel,Georgia,serif;cursor:pointer}
+.mx .kb.on{border-color:var(--aksen);color:var(--aksen)}
+.sel{--t:10px;aspect-ratio:1;display:grid;place-items:center;font:600 clamp(26px,6vw,40px) Cinzel,Georgia,serif;background:var(--muka);border:1px solid var(--garis);transition:background .25s,box-shadow .25s}
+.sel.on{box-shadow:inset 0 0 0 2px var(--aksen);background:color-mix(in srgb,var(--aksen) 10%,var(--muka))}
+.sel.v0{color:var(--teks2)}
+.sel.vb{color:var(--kritik);font-style:italic}
+.sel.vk,.sel.vt{color:var(--teks2);font-size:clamp(20px,4vw,28px)}
+.vonis{margin-block-start:16px;display:grid;gap:8px;max-inline-size:440px}
+.vonis p{--t:10px;position:relative;margin:0;padding:12px 16px;background:var(--muka);border:1px solid var(--garis);display:grid;gap:2px}
+.vonis p.aktif{border-color:var(--aksen)}
+.vonis p.aktif::after{content:"";position:absolute;inset:-1px;pointer-events:none;--c:var(--aksen);background:linear-gradient(var(--c),var(--c)) right top/14px 2px no-repeat,linear-gradient(var(--c),var(--c)) right top/2px 14px no-repeat,linear-gradient(var(--c),var(--c)) left bottom/14px 2px no-repeat,linear-gradient(var(--c),var(--c)) left bottom/2px 14px no-repeat}
+[data-ornamen=mati] .vonis p.aktif::after{display:none}
+.vonis span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teks2)}
+.vonis b{font:700 22px Cinzel,Georgia,serif;letter-spacing:.08em}
+.vonis em{color:var(--teks)}
+.dunia,.lapis{margin:0;padding-inline-start:20px}
+.dunia li,.lapis li{margin-block-end:8px}
+.dunia{list-style:none;padding-inline-start:0}
+.dunia b{font-family:Cinzel,Georgia,serif;color:var(--aksen);margin-inline-end:6px}
+.lapis{color:var(--teks2)}
+.lapis li.on{color:var(--teks)}
+.lapis li.on b{color:var(--aksen)}
+</style>
+<section id="v-dwimatra" class="view" aria-label="Matriks dwimatra" hidden>
+  <div class="kepala"><span class="rom">III</span><h2>Matriks dwimatra</h2><span class="chevron orn" aria-hidden="true"></span><span class="label dorong">Tabel 8.3 · hlm. 393–398</span></div>
+  <div>
+    <div class="kendali">
+      <div class="seg" id="dm-prop" role="group" aria-label="Proposisi"></div>
+      <div class="seg" id="dm-mode" role="group" aria-label="Cara membaca matriks">
+        <button type="button" class="takik" data-m="primer">Intensi primer: diagonal</button>
+        <button type="button" class="takik" data-m="sekunder">Intensi sekunder: baris</button>
+      </div>
+      <label class="cek"><input type="checkbox" id="dm-c"> Tambah dunia takmungkin C (perluasan penulis)</label>
+    </div>
+    <div class="mx" id="dm-matriks"></div>
+    <div class="vonis" id="dm-vonis" aria-live="polite"></div>
+  </div>
+  <aside class="panel takik">
+    <p class="label tag">Dua cara membaca</p>
+    <h2>Satu proposisi, dua intensi</h2>
+    <p id="dm-ket"></p>
+    <h3>Dunia</h3>
+    <ul class="dunia" id="dm-dunia"></ul>
+    <h3>Lima lapis makna</h3>
+    <ol class="lapis" id="dm-lapis"></ol>
+  </aside>
+</section>
+
+<style>
+.hx-ling{fill:none;stroke:var(--garis-kuat);stroke-width:1;opacity:.5}
+.hx-ling.putus{stroke-dasharray:2 5}
+.hx-tri{fill:none;stroke:var(--teks);stroke-width:1.4;opacity:.75}
+.hx-tri.tesis{stroke-dasharray:6 5;opacity:.55}
+.hx-tuntun{stroke:var(--garis-kuat);stroke-width:1;opacity:.5}
+.hx-titik{fill:var(--teks2)}
+.hx-titik.on{fill:var(--aksen)}
+.busur-on{fill:none;stroke:var(--aksen);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(251,106,10,.55))}
+.hb{cursor:pointer;transition:opacity .25s}
+.hb path{fill:var(--muka);stroke:var(--teks2);stroke-width:1.4}
+.hb.tesis path{stroke-dasharray:6 4}
+.hb text{font:500 15px Inter,system-ui,sans-serif;fill:var(--teks)}
+.hb .rom-t{font:700 13px Cinzel,Georgia,serif;letter-spacing:.1em;fill:var(--teks2)}
+.hb.on path{stroke:var(--aksen);stroke-width:2.4;stroke-dasharray:none}
+.hb.on .rom-t{fill:var(--aksen)}
+.hb.redup{opacity:.32}
+.pusat{cursor:pointer}
+.pusat circle{fill:transparent}
+.pusat text{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.08em;fill:var(--teks);paint-order:stroke;stroke:var(--dasar);stroke-width:5px}
+.pusat.on text{fill:var(--aksen)}
+.glos{border-block-start:1px solid var(--garis);margin-block-start:16px}
+.glos.kritik h3{color:var(--kritik)}
+.glos.kritik p{font-style:italic}
+#v-mathesis .bingkai{block-size:min(78svh,760px);min-block-size:560px}
+</style>
+<section id="v-mathesis" class="view" aria-label="Mathesis universalis" hidden>
+  <div class="kepala"><span class="rom">IV</span><h2>Mathesis universalis</h2><span class="chevron orn" aria-hidden="true"></span><span class="label dorong">Diagram 9.2 · hlm. 446–447</span></div>
+  <div>
+    <div class="bingkai takik"><div class="fig" id="mx-fig"></div></div>
+    <p class="kecil" style="margin-block-start:12px;max-inline-size:62ch">Segitiga utuh menghubungkan tiga bahan; segitiga putus, tiga tesis turunan. Ketuk sebuah kotak untuk melihat pasangan yang melahirkannya.</p>
+  </div>
+  <aside class="panel takik" id="mx-panel" aria-live="polite"></aside>
+</section>
+</main>
+
+<style>
+.kaki{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 32px;padding:20px max(4vw,16px) 40px;border-block-start:1px solid var(--garis);font-size:14px;color:var(--teks2)}
+.kaki p{max-inline-size:72ch;margin:0 0 8px}
+.kaki .kanan{margin-inline-start:auto;display:grid;gap:8px;justify-items:end}
+.barcode{display:block;inline-size:96px;block-size:20px;color:var(--teks2);background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 9px)}
+</style>
+<footer class="kaki">
+  <div>
+    <p>Halaman 406–443 belum terbaca, termasuk §8.4.2 tentang tuduhan bahwa solusinya ad hoc. Peta ini bisa ditambah setelah halaman itu masuk.</p>
+    <p>Ringkasan adalah parafrase; nomor halaman merujuk ke buku. Dibangun dengan Python (data argumen dan mesin logika Belnap–Dunn), TypeScript, dan D3.js 7.9.0.</p>
+  </div>
+  <div class="kanan orn" aria-hidden="true"><span class="barcode"></span><span class="kode">MXM · Codex Logica · Rev II</span></div>
+</footer>
+
+<script id="data" type="application/json">{"peta": {"simpul": [{"id": "krisis", "judul": "Krisis fondasional logika", "jenis": "masalah", "lajur": "C", "baris": 0, "hlm": "353–355", "ringkas": "Sistem logika yang sah ada banyak: klasik, parakonsisten, intuisionistik, dan seterusnya. Karena itu, pertanyaan pokok filsafat logika harus dijawab untuk sembarang sistem dalam spektrum logika tertata, bukan satu atau dua sistem saja. Bab 8 menggarap sisi materialnya: metafisika dan epistemologi.", "tx": 250, "ty": 0}, {"id": "holisme", "judul": "Logika diadili sebagai perhimpunan", "jenis": "masalah", "lajur": "C", "baris": 1, "hlm": "354–355", "ringkas": "Penulis meminjam ungkapan Quine (1963b, 41), corporate body. Dalam Two Dogmas, Quine berpendapat bahwa pernyataan kita diuji pengalaman sebagai satu kesatuan. Di sini yang diadili secara filosofis adalah totalitas sistem logika, bukan sistem satu per satu.", "tx": 250, "ty": 150}, {"id": "tantangan-meta", "judul": "Tantangan metafisika logika", "jenis": "meta", "lajur": "L", "baris": 1, "hlm": "354", "ringkas": "Bagaimana hubungan kenyataan logis dengan kenyataan fisik, sedemikian rupa sehingga jawabannya berlaku untuk sembarang sistem dalam spektrum logika tertata?", "tx": 0, "ty": 150}, {"id": "tantangan-epi", "judul": "Tantangan epistemologi logika", "jenis": "epi", "lajur": "R", "baris": 1, "hlm": "354", "ringkas": "Bagaimana hubungan pengetahuan manusia dengan kenyataan logis, sedemikian rupa sehingga jawabannya berlaku untuk sembarang sistem dalam spektrum logika tertata?", "tx": 500, "ty": 150}, {"id": "frege", "judul": "Realisme ante rem (Frege)", "jenis": "meta", "lajur": "L", "baris": 2, "hlm": "355, 371", "ringkas": "Kenyataan logis berdiri sendiri di alam ketiga, di luar ranah subjektif dan empiris. Masalahnya: ontologinya boros (jenggot Plato) karena harus mempostulatkan tak terhingga objek logis, dan hanya bekerja untuk logika klasik.", "tx": 0, "ty": 300}, {"id": "resnik", "judul": "Antirealisme (Resnik)", "jenis": "meta", "lajur": "L", "baris": 3, "hlm": "355, 371", "ringkas": "Logika hanyalah aturan berpikir yang bertumpu pada konvensi atau struktur psikologis. Ontologinya sangat hemat (lanskap gurun), tetapi kebenaran logis direduksi secara sosiologis atau psikologis, dan keteraturan logis dunia jadi tampak seperti mukjizat.", "tx": 0, "ty": 450}, {"id": "sher-in-re", "judul": "Realisme in re (Sher)", "jenis": "meta", "lajur": "L", "baris": 4, "hlm": "355, 371", "ringkas": "Kenyataan logis adalah aspek semesta fisik yang tetap dalam setiap permutasi sifat-sifatnya: kriteria invariansi Tarski–Sher, perluasan Program Erlangen ke logika. Masalahnya: reduksi fisikalistik, batas permutasinya dipatok pada logika klasik, dan sistem non-klasik serta sistem yang tak terwujud di semesta fisik tak terjelaskan.", "tx": 0, "ty": 600}, {"id": "masalah-meta", "judul": "Dua kekeliruan metafisika", "jenis": "meta", "lajur": "L", "baris": 5, "hlm": "371", "ringkas": "Semua tawaran lama jatuh ke salah satu dari dua kekeliruan: membatasi ontologi pada satu varian logika (dunia dalam batas logika klasik), atau membatasi logika pada satu varian ontologi (logika dalam batas dunia yang diberikan secara empiris). Akibatnya pendasaran metafisisnya hanya parsial.", "tx": 0, "ty": 750}, {"id": "rasionalisme-ekstrem", "judul": "Rasionalisme ekstrem (Leibniz, Frege)", "jenis": "epi", "lajur": "R", "baris": 2, "hlm": "378, 384", "ringkas": "Pengetahuan logis bersifat analitik a priori dan berakar pada ide bawaan, seperti terang kodrati nalar Descartes. Masalahnya: kriteria intuitif kebenaran logis masih terbatas pada logika klasik, dan tak bisa menjelaskan gejala empiris yang bertentangan dengan asas klasik, misalnya gejala kuantum.", "tx": 500, "ty": 300}, {"id": "naturalisme-ekstrem", "judul": "Naturalisme ekstrem (Quine)", "jenis": "epi", "lajur": "R", "baris": 3, "hlm": "384", "ringkas": "Pengetahuan logis sintetik a posteriori: konvensional di pusat dan bisa direvisi bila penerapannya bertentangan dengan temuan empiris di pinggiran. Masalahnya: pembedaan pusat–pinggiran mengembalikan pembedaan analitik–sintetik, dan tak bisa menjelaskan akses ke situasi kontrafaktual.", "tx": 500, "ty": 450}, {"id": "naturalisme-moderat", "judul": "Naturalisme moderat (Sher)", "jenis": "epi", "lajur": "R", "baris": 4, "hlm": "384", "ringkas": "Pengetahuan logis berakar pada struktur a priori pikiran, tetapi bisa difalsifikasi oleh temuan empiris yang menunjukkan ketidakberlakuannya. Masalahnya: pengetahuan logis jadi bisa digantikan pengetahuan empiris, dan akses ke situasi antifaktual (yang melanggar hukum logika klasik) tak terjelaskan.", "tx": 500, "ty": 600}, {"id": "masalah-epi", "judul": "Dua kekeliruan epistemologi", "jenis": "epi", "lajur": "R", "baris": 5, "hlm": "384–387", "ringkas": "Membatasi pengetahuan pada satu varian logika (pengetahuan empiris dalam batas logika klasik), atau membatasi logika pada satu varian pengetahuan (logika dalam batas pengetahuan empiris). Yang dibutuhkan: rasionalisme yang diperluas hingga menjangkau sistem paling eksotis dalam spektrum.", "tx": 500, "ty": 750}, {"id": "struktur", "judul": "Struktur universal ⟨S,R,K,N,T⟩", "jenis": "meta", "lajur": "L", "baris": 6, "hlm": "376, 444", "ringkas": "Satu-satunya objek primitif. S = semesta dunia-mungkin, R = relasi akses, K = himpunan nilai-kebenaran, N = nilai yang ditandai, T = fungsi penafsiran. Bentuknya sama dengan model umum logika modal bernilai-banyak: bingkai Kripke digabung matriks logis. Setiap cara mengisinya menghasilkan satu sistem logika.", "tx": 0, "ty": 900}, {"id": "lewis", "judul": "Realisme modal (Lewis)", "jenis": "meta", "lajur": "L", "baris": 7, "hlm": "444–446", "ringkas": "Dunia-mungkin sungguh ada. Di Bab IX, realisme modal Lewis disebut sebagai salah satu bahan realisme hiperintensional (T1). Bagi Lewis dunia adalah jumlah maksimal objek yang saling terkait secara spasio-temporal, sehingga dunia tanpa objek tak mungkin ada (Melia 2003).", "tx": 0, "ty": 1050}, {"id": "isomorfisme", "judul": "Rantai isomorfisme: logika = struktur dunia", "jenis": "meta", "lajur": "L", "baris": 8, "hlm": "376–377", "ringkas": "Penafsiran atas struktur ≅ L (semua sistem logika) ≅ K (semua kombinasinya) ≅ P (semua proposisi, nama objek diganti nilai-kebenaran) ≅ D (semua dunia, mungkin maupun takmungkin). Rantainya menutup jadi lingkaran (Diagram 8.1). Kesimpulannya: struktur logis adalah struktur ontologis; logika adalah struktur sembarang dunia.", "tx": 0, "ty": 1200}, {"id": "realisme-hiper", "judul": "Realisme hiperintensional", "jenis": "meta", "lajur": "L", "baris": 9, "hlm": "375–378", "ringkas": "Realisme ante rem dengan ontologi kecil. Primitifnya hanya struktur universal; semua dunia beserta entitasnya adalah permutasi penafsiran atas struktur itu. Contoh: spesifikasikan struktur sebagai LP, kumpulkan semua variasi input nilai, maka diperoleh semua dunia-mungkin menurut LP. Gabungan seluruhnya memuat entitas aktual, kontrafaktual, dan antifaktual.", "tx": 0, "ty": 1350}, {"id": "spesifikasi-nol", "judul": "Spesifikasi nol: ketiadaan struktur", "jenis": "meta", "lajur": "L", "baris": 10, "hlm": "444", "ringkas": "Analog himpunan Russell: adakah dunia yang tak bisa diturunkan dari struktur? Jawab penulis: isi semua komponen dengan nol (nol dunia, nol relata, nol nilai, nol fungsi penafsiran). Ketiadaan struktur pun sebuah spesifikasi. Dengan begitu dunia kosong, yang mustahil dalam realisme modal Lewis, dimungkinkan.", "tx": 0, "ty": 1500}, {"id": "keterpikiran", "judul": "Tesis keterpikiran", "jenis": "epi", "lajur": "R", "baris": 6, "hlm": "387–389", "ringkas": "Jika sesuatu bisa dipikirkan, maka ia mungkin. Silsilahnya: argumen ontologis Anselmus, cogito Descartes yang dibaca sebagai argumen modal, gunung emas Hume, hingga argumen zombie Chalmers (1996). Modalitas epistemik dijadikan patokan bagi modalitas metafisis.", "tx": 500, "ty": 900}, {"id": "segitiga", "judul": "Segitiga emas: Frege, Carnap, Kant", "jenis": "epi", "lajur": "R", "baris": 7, "hlm": "389–392", "ringkas": "Tiga jembatan (Diagram 8.3). Frege: nalar–makna (sama makna jika A↔B tak signifikan secara kognitif). Carnap: makna–keniscayaan (sama intensi jika A↔B niscaya). Kant: keniscayaan–a priori. Dari situ Chalmers menurunkan Tesis Neo-Fregean dan hubungan a priori ↔ modalitas.", "tx": 500, "ty": 1050}, {"id": "kripke", "judul": "Kripke: niscaya tapi a posteriori", "jenis": "epi", "lajur": "R", "baris": 8, "hlm": "392–393", "ringkas": "Nama diri dan istilah jenis alamiah adalah penunjuk tegar. 'Air adalah H₂O' niscaya, tetapi hanya diketahui lewat pengalaman. Tesis Kant runtuh, Tesis Neo-Fregean ikut runtuh, dan segitiga emas patah.", "tx": 500, "ty": 1200}, {"id": "dwimatra", "judul": "Semantik dwimatra (Chalmers)", "jenis": "epi", "lajur": "R", "baris": 9, "hlm": "393–396", "ringkas": "Ada dua intensi. Intensi sekunder: dunia lain dinilai dari dunia aktual yang dikunci (baris matriks); inilah keniscayaan Kripke. Intensi primer: setiap dunia dianggap sebagai yang aktual (diagonal matriks). Proposisi a priori = diagonalnya niscaya benar. Segitiga emas pulih, dan keterpikiran a priori kembali menjamin kemungkinan. Coba di tab Dwimatra.", "tx": 500, "ty": 1350}, {"id": "hiperintensi", "judul": "Hiperintensi: dunia takmungkin sebagai aktual", "jenis": "epi", "lajur": "R", "baris": 10, "hlm": "396–398", "ringkas": "Celah Chalmers: keterpikirannya dipatok pada syarat bebas-kontradiksi, jadi 'persegi bulat' tak terpikirkan. Penulis memperluas intensi primer menjadi fungsi dari dunia-takmungkin-sebagai-dunia-aktual. Hasilnya lima lapis: ekstensi, intensi sekunder dan primer, hiperintensi sekunder (selalu kosong) dan primer (selalu berisi).", "tx": 500, "ty": 1500}, {"id": "relativitas-akses", "judul": "Akses a priori itu relatif", "jenis": "epi", "lajur": "R", "baris": 11, "hlm": "398–400", "ringkas": "Apa yang bisa dipikirkan bergantung pada logika tempat penalar berdiri (Diagram 8.4). Dari Klasik, celah nilai (K3) dan kontradiksi benar (LP) tak terpikirkan; K3 menjangkau Klasik; FDE (PDP) menjangkau semuanya. Menurut penulis ini bukan relativisme: relativitas justru mengandaikan struktur universal sebagai kerangka acuan. Coba di tab Spektrum.", "tx": 500, "ty": 1650}, {"id": "rasionalisme-hiper", "judul": "Rasionalisme hiperintensional", "jenis": "epi", "lajur": "R", "baris": 12, "hlm": "400–401", "ringkas": "Hiperintensi adalah intensi terselubung, sebagaimana intensi adalah ekstensi terselubung. 'Joko yakin 2+2=4' berbeda dari 'Joko yakin 4=4' karena ada dunia takmungkin tempat 2+2≠4. Impossibilia seperti persegi bulat bisa diakses a priori dari LP dan FDE, tidak dari Klasik. Akses itu hanya mungkin secara a priori, sehingga naturalisme moderat Sher harus diganti.", "tx": 500, "ty": 1800}, {"id": "konstruksionisme", "judul": "Konstruksionisme logis", "jenis": "sintesis", "lajur": "C", "baris": 13, "hlm": "402–403, 446", "ringkas": "Gabungan hipotesis spektrum, realisme hiperintensional, dan rasionalisme hiperintensional. Seluruh spektrum bisa dideskripsikan ulang secara a priori ke dalam satu sistem proposisi, meski tak berhubungan kausal dengan semesta fisik. Kosmologi dalam arti harfiah: logos sebagai kosmos, bukan logos tentang kosmos.", "tx": 250, "ty": 1950}, {"id": "kerucut", "judul": "Model kerucut", "jenis": "sintesis", "lajur": "C", "baris": 14, "hlm": "403–405", "ringkas": "Empat model dunia (Diagram 8.5): (a) piramida terbalik sains terpadu Oppenheim–Putnam, (b) jaring Quine, (c) banyak jaring yang dihubungkan nalar a priori, (d) kerucut. Dalam kerucut, dunia Klasik dipetakan ke FDE dan seterusnya sampai dunia primitif berlogika paling umum di ujung bawah. Dari satu elips semesta tampak sebagai himpunan dunia; dari ujung kerucut, sebagai struktur formal. Demarkasi sains pun relatif terhadap dunia yang dipilih.", "tx": 250, "ty": 2100}, {"id": "muara", "judul": "Pertanyaan muara", "jenis": "sintesis", "lajur": "C", "baris": 15, "hlm": "401–402", "ringkas": "Adakah proposisi a priori yang berlaku di seluruh dunia mungkin dan takmungkin? Dalam terang spektrum, pertanyaannya menjadi: adakah proposisi yang dapat dinyatakan oleh semua sistem logika dalam spektrum? Menurut penulis, jawabannya baru bisa diberikan setelah peta spektrum lengkap.", "tx": 250, "ty": 2250}, {"id": "mathesis", "judul": "Mathesis universalis", "jenis": "sintesis", "lajur": "C", "baris": 16, "hlm": "405, 446–447", "ringkas": "Ujung kerucut adalah calon sains universal: pengetahuan formal-a priori tentang struktur sembarang dunia. Bila realisme, rasionalisme, dan konstruksionisme hiperintensional benar, filsafat bisa memberi penafsiran terpadu atas aneka argumennya. Inilah mathesis universalis Descartes dan Leibniz, yang digarap di Bab IX–X. Lihat tab Mathesis.", "tx": 250, "ty": 2400}, {"id": "k-isomorfisme", "judul": "Isomorfis dalam arti apa?", "jenis": "kritik", "lajur": "C", "baris": 8, "hlm": "", "ringkas": "Antara himpunan tanpa struktur, 'isomorfis' hanya berarti ada bijeksi, yaitu jumlah anggotanya sama. Untuk menyimpulkan bahwa logika = struktur dunia, perlu pemetaan yang menjaga struktur, misalnya relasi konsekuensi yang berpadanan dengan inklusi himpunan dunia. Di hlm. 377 pemetaan itu belum ditunjukkan.", "tx": 250, "ty": 1200}, {"id": "k-hemat", "judul": "Hemat jenis, bukan jumlah", "jenis": "kritik", "lajur": "C", "baris": 9, "hlm": "", "ringkas": "Primitifnya satu, tetapi dunia turunannya tak terhingga. Kalau dunia-dunia itu nyata, ontologinya hemat secara kualitatif (jenis objek), bukan kuantitatif (jumlah objek), memakai pembedaan David Lewis.", "tx": 250, "ty": 1350}, {"id": "k-dua-dunia", "judul": "Dua arti 'dunia'", "jenis": "kritik", "lajur": "C", "baris": 10, "hlm": "", "ringkas": "S berisi dunia-mungkin, tetapi seluruh spesifikasi ⟨S,R,K,N,T⟩ juga disebut 'dunia'; dalam teori model yang satu titik, yang lain model utuh. Kalau keduanya disamakan, muncul paradoks bergaya Cantor (mirip paradoks Kaplan): setiap himpunan bagian D bisa menjadi S suatu spesifikasi, dan setiap spesifikasi adalah anggota D, sehingga D punya anggota sebanyak himpunan bagiannya sendiri. Kalau dibedakan, spesifikasi nol berarti 'tak ada dunia', bukan 'dunia yang kosong', dan jawaban atas Lewis meleset.", "tx": 250, "ty": 1500}, {"id": "k-lp", "judul": "LP → FDE, 'dan sebaliknya'?", "jenis": "kritik", "lajur": "L", "baris": 11, "hlm": "", "ringkas": "Hlm. 398–399 menyebut akses a priori dari PDP ke LP 'dan sebaliknya'. Tetapi dari LP celah nilai tak terpikirkan, jadi LP tak menjangkau seluruh dunia FDE. Akses timbal balik itu tampaknya hanya berlaku untuk proposisi tertentu (kontradiksi), sehingga akses relatif per proposisi, bukan hanya per dunia. Tab Spektrum menghitungnya.", "tx": 0, "ty": 1650}, {"id": "k-tentang", "judul": "Bernalar tentang vs di dalam", "jenis": "kritik", "lajur": "C", "baris": 11, "hlm": "", "ringkas": "Buku ini ditulis dengan metabahasa yang tampaknya klasik, tetapi tetap bisa mendeskripsikan dunia LP dengan rapi. Kalau begitu, dalam arti apa logika Klasik 'buta'? Dan dari koordinat mana spektrum utuh dideskripsikan? Ini juga menentukan logika apa yang mengatur 'kerangka acuan universal' di hlm. 400.", "tx": 250, "ty": 1650}, {"id": "k-benacerraf", "judul": "Dilema Benacerraf", "jenis": "kritik", "lajur": "R", "baris": 13, "hlm": "", "ringkas": "Spektrum tidak berhubungan kausal dengan semesta fisik (hlm. 403). Bagaimana kita bisa tahu tentang sesuatu yang tak berhubungan kausal dengan kita? Perlu dicek apakah §8.4.2 (antisipasi sanggahan) menjawabnya; halaman itu belum terbaca.", "tx": 500, "ty": 1950}, {"id": "k-tanpa-tautologi", "judul": "K3 dan FDE tanpa tautologi", "jenis": "kritik", "lajur": "R", "baris": 15, "hlm": "", "ringkas": "Beri semua atom nilai 'tidak benar, tidak salah', maka semua formula ikut bernilai begitu. Jadi K3 dan FDE tak punya satu pun kebenaran logis (diperiksa brute force di tab Spektrum). Yang tersisa di seluruh spektrum paling banter inferensi seperti P ∧ Q ⊨ P. Pelajaran Erlangen: makin besar grupnya, makin sedikit invariannya.", "tx": 500, "ty": 2250}, {"id": "k-bahasa-kosong", "judul": "Spesifikasi nol menjawab muara", "jenis": "kritik", "lajur": "L", "baris": 15, "hlm": "", "ringkas": "Spesifikasi nol punya nol peubah dan nol tetapan logis, jadi bahasanya kosong: tak satu proposisi pun bisa dinyatakan di sana. Dengan rumusan penulis sendiri di hlm. 402, jawaban pertanyaan muara langsung 'tidak ada'. Mathesis universalis harus berupa pengetahuan tentang struktur, dan kita kembali ke soal metabahasanya.", "tx": 0, "ty": 2250}, {"id": "k-ersatz", "judul": "Ersatzisme, bukan Lewis", "jenis": "kritik", "lajur": "R", "baris": 16, "hlm": "", "ringkas": "Dunia sebagai spesifikasi struktur formal adalah objek abstrak: itu ersatzisme, bukan realisme modal Lewis yang dunianya konkret (catatan kaki 32 sendiri menunjukkan bedanya). Selain itu, T3 (Lewis + Chalmers) belum memuat dunia takmungkin; label 'hiperintensional' baru datang dari spektrum.", "tx": 500, "ty": 2400}], "relasi": [{"dari": "holisme", "ke": "krisis", "label": "membingkai", "kritik": false}, {"dari": "krisis", "ke": "tantangan-meta", "label": "memunculkan", "kritik": false}, {"dari": "krisis", "ke": "tantangan-epi", "label": "memunculkan", "kritik": false}, {"dari": "tantangan-meta", "ke": "frege", "label": "dijawab parsial", "kritik": false}, {"dari": "tantangan-meta", "ke": "resnik", "label": "dijawab parsial", "kritik": false}, {"dari": "tantangan-meta", "ke": "sher-in-re", "label": "dijawab parsial", "kritik": false}, {"dari": "frege", "ke": "masalah-meta", "label": "terjatuh pada", "kritik": false}, {"dari": "resnik", "ke": "masalah-meta", "label": "terjatuh pada", "kritik": false}, {"dari": "sher-in-re", "ke": "masalah-meta", "label": "terjatuh pada", "kritik": false}, {"dari": "tantangan-epi", "ke": "rasionalisme-ekstrem", "label": "dijawab parsial", "kritik": false}, {"dari": "tantangan-epi", "ke": "naturalisme-ekstrem", "label": "dijawab parsial", "kritik": false}, {"dari": "tantangan-epi", "ke": "naturalisme-moderat", "label": "dijawab parsial", "kritik": false}, {"dari": "rasionalisme-ekstrem", "ke": "masalah-epi", "label": "terjatuh pada", "kritik": false}, {"dari": "naturalisme-ekstrem", "ke": "masalah-epi", "label": "terjatuh pada", "kritik": false}, {"dari": "naturalisme-moderat", "ke": "masalah-epi", "label": "terjatuh pada", "kritik": false}, {"dari": "masalah-meta", "ke": "struktur", "label": "diatasi dengan", "kritik": false}, {"dari": "struktur", "ke": "isomorfisme", "label": "dispesifikasi", "kritik": false}, {"dari": "lewis", "ke": "realisme-hiper", "label": "bahan T1", "kritik": false}, {"dari": "isomorfisme", "ke": "realisme-hiper", "label": "membenarkan", "kritik": false}, {"dari": "sher-in-re", "ke": "realisme-hiper", "label": "kendalanya diatasi", "kritik": false}, {"dari": "struktur", "ke": "spesifikasi-nol", "label": "diisi nol", "kritik": false}, {"dari": "masalah-epi", "ke": "keterpikiran", "label": "berangkat dari", "kritik": false}, {"dari": "keterpikiran", "ke": "segitiga", "label": "diformalkan", "kritik": false}, {"dari": "kripke", "ke": "segitiga", "label": "meruntuhkan", "kritik": false}, {"dari": "segitiga", "ke": "dwimatra", "label": "dipulihkan", "kritik": false}, {"dari": "dwimatra", "ke": "hiperintensi", "label": "diperluas", "kritik": false}, {"dari": "hiperintensi", "ke": "relativitas-akses", "label": "menghasilkan", "kritik": false}, {"dari": "relativitas-akses", "ke": "rasionalisme-hiper", "label": "membentuk", "kritik": false}, {"dari": "naturalisme-moderat", "ke": "rasionalisme-hiper", "label": "digantikan oleh", "kritik": false}, {"dari": "realisme-hiper", "ke": "konstruksionisme", "label": "bersama", "kritik": false}, {"dari": "rasionalisme-hiper", "ke": "konstruksionisme", "label": "bersama", "kritik": false}, {"dari": "konstruksionisme", "ke": "kerucut", "label": "digambarkan", "kritik": false}, {"dari": "kerucut", "ke": "muara", "label": "ujungnya", "kritik": false}, {"dari": "muara", "ke": "mathesis", "label": "syarat", "kritik": false}, {"dari": "kerucut", "ke": "mathesis", "label": "ujung = sains universal", "kritik": false}, {"dari": "k-isomorfisme", "ke": "isomorfisme", "label": "menyoal", "kritik": true}, {"dari": "k-hemat", "ke": "realisme-hiper", "label": "menyoal", "kritik": true}, {"dari": "k-dua-dunia", "ke": "spesifikasi-nol", "label": "menyoal", "kritik": true}, {"dari": "k-dua-dunia", "ke": "isomorfisme", "label": "menyoal", "kritik": true}, {"dari": "k-lp", "ke": "relativitas-akses", "label": "menyoal", "kritik": true}, {"dari": "k-tentang", "ke": "relativitas-akses", "label": "menyoal", "kritik": true}, {"dari": "k-benacerraf", "ke": "konstruksionisme", "label": "menyoal", "kritik": true}, {"dari": "k-tanpa-tautologi", "ke": "muara", "label": "menjawab", "kritik": true}, {"dari": "k-bahasa-kosong", "ke": "muara", "label": "menjawab", "kritik": true}, {"dari": "k-bahasa-kosong", "ke": "spesifikasi-nol", "label": "memakai", "kritik": true}, {"dari": "k-ersatz", "ke": "mathesis", "label": "menyoal", "kritik": true}, {"dari": "k-ersatz", "ke": "lewis", "label": "menyoal", "kritik": true}], "tur": ["krisis", "holisme", "tantangan-meta", "frege", "resnik", "sher-in-re", "masalah-meta", "struktur", "isomorfisme", "k-isomorfisme", "realisme-hiper", "k-hemat", "tantangan-epi", "rasionalisme-ekstrem", "naturalisme-ekstrem", "naturalisme-moderat", "masalah-epi", "keterpikiran", "segitiga", "kripke", "dwimatra", "hiperintensi", "relativitas-akses", "k-lp", "k-tentang", "rasionalisme-hiper", "konstruksionisme", "k-benacerraf", "kerucut", "muara", "k-tanpa-tautologi", "spesifikasi-nol", "k-dua-dunia", "k-bahasa-kosong", "lewis", "mathesis", "k-ersatz"], "lajur": [{"nama": "Metafisika", "x": 0}, {"nama": "Epistemologi", "x": 500}]}, "spektrum": {"logika": [{"id": "klasik", "nama": "Klasik", "ket": "Dua nilai: benar dan salah. Setiap proposisi tepat satu di antaranya.", "nilai": [{"k": "t", "nama": "benar", "tanda": true}, {"k": "f", "nama": "salah", "tanda": false}], "jangkau": ["klasik"], "valuasi2": 4}, {"id": "k3", "nama": "K3", "ket": "Logika tiga nilai Kleene (kuat). Mengizinkan celah: proposisi yang tidak benar dan tidak salah.", "nilai": [{"k": "t", "nama": "benar", "tanda": true}, {"k": "n", "nama": "tidak benar, tidak salah", "tanda": false}, {"k": "f", "nama": "salah", "tanda": false}], "jangkau": ["klasik", "k3"], "valuasi2": 9}, {"id": "lp", "nama": "LP", "ket": "Logika Paradoks (Priest). Mengizinkan luapan: proposisi yang benar sekaligus salah. Tidak ada di Diagram 8.4; ditambahkan dari teks hlm. 398.", "nilai": [{"k": "t", "nama": "benar", "tanda": true}, {"k": "b", "nama": "benar sekaligus salah", "tanda": true}, {"k": "f", "nama": "salah", "tanda": false}], "jangkau": ["klasik", "lp"], "valuasi2": 9}, {"id": "fde", "nama": "FDE", "ket": "First Degree Entailment, di buku: Pengharusan Derajat Pertama (PDP). Logika empat nilai Belnap–Dunn: mengizinkan celah dan luapan sekaligus.", "nilai": [{"k": "t", "nama": "benar", "tanda": true}, {"k": "b", "nama": "benar sekaligus salah", "tanda": true}, {"k": "n", "nama": "tidak benar, tidak salah", "tanda": false}, {"k": "f", "nama": "salah", "tanda": false}], "jangkau": ["klasik", "k3", "lp", "fde"], "valuasi2": 16}], "baris": [{"id": "lem", "jenis": "tautologi", "nama": "Tiada jalan tengah", "tulis": "⊨ P ∨ ¬P", "catatan": "", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": false, "contoh": "P=n"}, "lp": {"ok": true, "contoh": null}, "fde": {"ok": false, "contoh": "P=n"}}}, {"id": "lnk", "jenis": "tautologi", "nama": "Nonkontradiksi", "tulis": "⊨ ¬(P ∧ ¬P)", "catatan": "", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": false, "contoh": "P=n"}, "lp": {"ok": true, "contoh": null}, "fde": {"ok": false, "contoh": "P=n"}}}, {"id": "id", "jenis": "tautologi", "nama": "Identitas (material)", "tulis": "⊨ P → P", "catatan": "", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": false, "contoh": "P=n"}, "lp": {"ok": true, "contoh": null}, "fde": {"ok": false, "contoh": "P=n"}}}, {"id": "simp", "jenis": "inferensi", "nama": "Penyederhanaan", "tulis": "P ∧ Q ⊨ P", "catatan": "Sah di keempatnya: salah satu yang tersisa di seluruh spektrum.", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": true, "contoh": null}, "lp": {"ok": true, "contoh": null}, "fde": {"ok": true, "contoh": null}}}, {"id": "ledak", "jenis": "inferensi", "nama": "Ledakan", "tulis": "P ∧ ¬P ⊨ Q", "catatan": "Sah di K3, gagal di LP: dua logika ini saling bercermin.", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": true, "contoh": null}, "lp": {"ok": false, "contoh": "P=b, Q=f"}, "fde": {"ok": false, "contoh": "P=b, Q=n"}}}, {"id": "sd", "jenis": "inferensi", "nama": "Silogisme disjungtif", "tulis": "P, ¬P ∨ Q ⊨ Q", "catatan": "", "hasil": {"klasik": {"ok": true, "contoh": null}, "k3": {"ok": true, "contoh": null}, "lp": {"ok": false, "contoh": "P=b, Q=f"}, "fde": {"ok": false, "contoh": "P=b, Q=n"}}}, {"id": "kontra", "jenis": "dapat", "nama": "Kontradiksi yang benar", "tulis": "P ∧ ¬P benar", "catatan": "Persegi bulat; ‘bujang yang belum sekaligus sudah menikah’ (hlm. 398).", "hasil": {"klasik": {"ok": false, "contoh": null}, "k3": {"ok": false, "contoh": null}, "lp": {"ok": true, "contoh": "P=b"}, "fde": {"ok": true, "contoh": "P=b"}}}, {"id": "celah", "jenis": "dapat", "nama": "Celah nilai", "tulis": "P tidak benar, tidak salah", "catatan": "Proposisi tanpa nilai-kebenaran (hlm. 399).", "hasil": {"klasik": {"ok": false, "contoh": null}, "k3": {"ok": true, "contoh": "P=n"}, "lp": {"ok": false, "contoh": null}, "fde": {"ok": true, "contoh": "P=n"}}}], "verifikasi": {"jumlah_formula": 786, "kedalaman": 2, "tautologi": {"klasik": 212, "k3": 0, "lp": 212, "fde": 0}, "lp_sama_klasik": true}, "nol": {"judul": "Ø · Spesifikasi nol", "ket": "Hlm. 444: nol dunia, nol relata, nol nilai, nol fungsi penafsiran. Karena tak ada peubah maupun tetapan logis, tak satu formula pun bisa ditulis, jadi tak ada yang bisa dihitung di sini. Itu sendiri jawaban atas pertanyaan muara: tak ada proposisi yang dapat dinyatakan oleh semua sistem."}, "catatan": ["Panah dihitung dengan satu aturan: logika L menjangkau logika M jika semua nilai M tersedia di L, sehingga setiap dunia M juga bisa dipikirkan dari L. Hasilnya cocok dengan Diagram 8.4 (hlm. 399).", "Hlm. 398–399 menyebut akses dari PDP ke LP 'dan sebaliknya'. Hitungan menunjukkan LP tidak menjangkau dunia FDE yang bercelah; timbal baliknya hanya berlaku untuk proposisi seperti kontradiksi."]}, "matriks": {"proposisi": [{"id": "hesperus", "teks": "Hesperus, sejauh ada, tampak di sore hari", "hlm": "395–396", "dunia": [{"id": "A", "ket": "Bintang senja bernama Hesperus."}, {"id": "B", "ket": "Bintang senja ada, tetapi bernama Lintang Panjer Sore."}], "nilai": [["1", "0"], ["0", "1"]], "c": {"ket": "Ilustrasi, bukan dari buku: dunia LP tempat bintang senja tampak sekaligus tak tampak.", "cc": "b"}}, {"id": "aritmetika", "teks": "2 + 2 = 4", "hlm": "395, 400", "dunia": [{"id": "A", "ket": "Dunia aktual."}, {"id": "B", "ket": "Dunia-mungkin lain mana pun."}], "nilai": [["1", "1"], ["1", "1"]], "c": {"ket": "Dunia takmungkin dengan hukum aritmetika lain, tempat 2+2≠4 (hlm. 400).", "cc": "0"}}], "mode": {"sekunder": "Konteks pengutaraan dikunci, lalu dunia lain dinilai dari sana: evaluasi horizontal (per baris). Inilah keniscayaan versi Kripke, niscaya sejauh dilihat dari dunia aktual. Ketuk judul baris untuk berpindah dunia aktual.", "primer": "Setiap dunia dianggap sebagai yang aktual dan dinilai dengan ukurannya sendiri: evaluasi diagonal. Proposisi a priori adalah proposisi yang diagonalnya benar di semua dunia, juga setelah dunia baru ditambahkan (Chalmers 2006, 61).", "c": "Dengan dunia takmungkin C: dari dunia klasik A dan B, sel ke C kosong (∅), karena hiperintensi sekunder selalu kosong. Diagonal C selalu berisi, karena dunia takmungkin dinilai dengan logikanya sendiri (hlm. 398). Sel dari C ke A dan B tidak dibahas buku (·)."}, "lapis": [{"id": "ekstensi", "nama": "Ekstensi", "ket": "proposisi → dunia aktual"}, {"id": "i-sekunder", "nama": "Intensi sekunder", "ket": "dunia-mungkin-sebagai-kontrafaktual → ekstensi"}, {"id": "i-primer", "nama": "Intensi primer", "ket": "dunia-mungkin-sebagai-aktual → ekstensi"}, {"id": "h-sekunder", "nama": "Hiperintensi sekunder", "ket": "dunia-takmungkin-sebagai-kontrafaktual → ekstensi (selalu kosong)"}, {"id": "h-primer", "nama": "Hiperintensi primer", "ket": "dunia-takmungkin-sebagai-aktual → ekstensi (selalu berisi)"}]}, "heksa": {"simpul": [{"id": "spektra", "judul": "Hipotesis spektra logika tertata", "jenis": "bahan", "sudut": -90, "hlm": "Bab VII; 402", "teks": "Semua sistem logika tersusun dalam satu spektrum yang tertata, dimodelkan pada Program Erlangen."}, {"id": "chalmers", "judul": "Rasionalisme modal (Chalmers)", "jenis": "bahan", "sudut": 30, "hlm": "387–396; 446", "teks": "Dibaca secara epistemologis: apa yang mungkin dibayangkan ada di suatu dunia logis yang mungkin, dan apa yang tak mungkin dibayangkan ada di suatu dunia logis yang takmungkin."}, {"id": "lewis", "judul": "Realisme modal (Lewis)", "jenis": "bahan", "sudut": 150, "hlm": "444–446", "teks": "Dunia-mungkin sungguh ada. Bagi Lewis, dunia adalah jumlah maksimal objek yang saling terkait secara spasio-temporal."}, {"id": "t1", "judul": "Realisme hiperintensional", "jenis": "tesis", "sudut": 210, "induk": ["spektra", "lewis"], "hlm": "Bab VIII; 446", "teks": "T1 · Spektrum + realisme modal: ada dunia-mungkin (dunia intensional) dan dunia logis takmungkin (dunia hiperintensional) yang diturunkan dari sistem-sistem logika."}, {"id": "t2", "judul": "Rasionalisme hiperintensional", "jenis": "tesis", "sudut": -30, "induk": ["spektra", "chalmers"], "hlm": "Bab VIII; 446", "teks": "T2 · Spektrum + rasionalisme modal: logika memiliki akses a priori ke dunia-dunia mungkin dan takmungkin."}, {"id": "t3", "judul": "Konstruksionisme hiperintensional", "jenis": "tesis", "sudut": 90, "induk": ["lewis", "chalmers"], "hlm": "446; rinciannya Bab X", "teks": "T3 · Realisme modal + rasionalisme modal: seluruh dunia mungkin dan takmungkin dalam spektrum dapat dikonstruksi a priori hanya dengan konstanta logis dari sistem yang tepat dan sembarang peubah logis sebagai datum."}, {"id": "pusat", "judul": "Mathesis universalis", "jenis": "pusat", "sudut": null, "hlm": "446–447", "teks": "Jika ketiga tesis benar, ada cara memberi penafsiran terpadu atas aneka argumen filsafat dan memetakan masalah-masalahnya secara lebih terintegrasi. Descartes memaknainya sebagai matematika universal; Leibniz melangkah lebih jauh menjadikannya disiplin logiko-matematis yang mendasari filsafat (catatan kaki 34)."}], "konteks": [{"judul": "Ars combinatoria", "kritik": false, "teks": "Memasangkan tiga prinsip berdua-dua adalah teknik Ramon Llull, sumber De Arte Combinatoria (1666) karya Leibniz. Diagram ini, sengaja atau tidak, mengulang gerak itu."}, {"judul": "Dari sudut Le Pli", "kritik": false, "teks": "Leibniz menyingkirkan dunia-dunia yang tak kompossibel; Deleuze membiarkannya hidup berdampingan dalam satu chaosmos. Penulis menerima dunia takmungkin seperti Deleuze, tetapi menyatukannya di satu ujung kerucut, jadi pada akhirnya lebih dekat ke Leibniz."}, {"judul": "Ersatzisme, bukan Lewis", "kritik": true, "teks": "Dunia sebagai spesifikasi struktur formal adalah objek abstrak, bukan dunia konkret Lewis. Dan T3 tanpa spektrum belum memuat dunia takmungkin, jadi label hiperintensionalnya belum terbenarkan."}]}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
